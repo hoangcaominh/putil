@@ -15,11 +15,11 @@ pub struct Database {
 
 impl Database {
     pub async fn new() -> Result<Database, Error> {
-        let host = std::env::var("DB_HOST").expect("missing database host");
-        let port = std::env::var("DB_PORT").unwrap_or(String::from("5432"));
-        let user = std::env::var("DB_USER").expect("missing database username");
-        let pass = std::env::var("DB_PASS").expect("missing database password");
-        let db = std::env::var("DB_DBNAME").unwrap_or(String::from("postgres"));
+        let host = std::env::var("PUTIL_DB_HOST").expect("missing database host");
+        let port = std::env::var("PUTIL_DB_PORT").unwrap_or(String::from("5432"));
+        let user = std::env::var("PUTIL_DB_USER").expect("missing database username");
+        let pass = std::env::var("PUTIL_DB_PASS").expect("missing database password");
+        let db = std::env::var("PUTIL_DB_NAME").unwrap_or(String::from("postgres"));
 
         let (client, connection) = tokio_postgres::connect(
             &format!("postgresql://{}:{}@{}:{}/{}", user, pass, host, port, db),
